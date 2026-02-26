@@ -38,9 +38,9 @@ export default function Upload({ cards, portfolio, setPortfolio, onAnalysis }) {
   );
 
   return (
-    <div className="p-8 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2">Upload Statement</h1>
-      <p className="text-gray-500 text-sm mb-8">
+    <div className="p-4 md:p-8 max-w-3xl mx-auto">
+      <h1 className="text-xl md:text-2xl font-bold mb-2">Upload Statement</h1>
+      <p className="text-gray-500 text-sm mb-6 md:mb-8">
         Upload your credit card CSV or PDF statement. We'll parse it, calculate points, and show you where you're leaving money on the table.
       </p>
 
@@ -103,7 +103,7 @@ export default function Upload({ cards, portfolio, setPortfolio, onAnalysis }) {
         onDragLeave={() => setDragActive(false)}
         onDrop={(e) => { e.preventDefault(); setDragActive(false); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); }}
         onClick={() => !loading && document.getElementById("file-input").click()}
-        className={`bg-dark-800 rounded-xl p-12 border-2 border-dashed transition-all cursor-pointer text-center ${
+        className={`bg-dark-800 rounded-xl p-8 md:p-12 border-2 border-dashed transition-all cursor-pointer text-center ${
           dragActive ? "border-blue-500 bg-blue-500/5" : "border-dark-700 hover:border-dark-600"
         } ${loading ? "opacity-50 pointer-events-none" : ""}`}
       >

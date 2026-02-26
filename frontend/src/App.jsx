@@ -31,8 +31,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-dark-900">
-      {/* Sidebar */}
-      <aside className="fixed left-0 top-0 h-full w-16 bg-dark-800 border-r border-dark-700 flex flex-col items-center py-6 z-50">
+      {/* Sidebar — hidden on mobile */}
+      <aside className="hidden md:flex fixed left-0 top-0 h-full w-16 bg-dark-800 border-r border-dark-700 flex-col items-center py-6 z-50">
         <div className="mb-8">
           <CreditCard className="w-7 h-7 text-blue-500" />
         </div>
@@ -57,8 +57,29 @@ export default function App() {
         ))}
       </aside>
 
+      {/* Bottom nav — mobile only */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-dark-800 border-t border-dark-700 flex justify-around items-center h-16 z-50 safe-bottom">
+        {navItems.map(({ to, icon: Icon, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/"}
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center gap-1 flex-1 h-full transition-all ${
+                isActive
+                  ? "text-blue-400"
+                  : "text-gray-500"
+              }`
+            }
+          >
+            <Icon className="w-5 h-5" />
+            <span className="text-[10px] font-medium">{label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
       {/* Main Content */}
-      <main className="ml-16 min-h-screen">
+      <main className="md:ml-16 min-h-screen pb-16 md:pb-0">
         <Routes>
           <Route
             path="/"

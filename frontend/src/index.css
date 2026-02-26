@@ -6,6 +6,7 @@ body {
   font-family: "DM Sans", system-ui, sans-serif;
   background: #0a0e17;
   color: #e2e8f0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -18,3 +19,15 @@ body {
 ::-webkit-scrollbar-track { background: #111827; }
 ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Safe area for notched phones (iPhone etc.) */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Prevent zoom on input focus on iOS */
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}

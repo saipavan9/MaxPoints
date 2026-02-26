@@ -52,9 +52,9 @@ export default function Chat({ cards }) {
   };
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-[calc(100vh-4rem)] md:h-screen">
       {/* Header */}
-      <div className="bg-dark-800 border-b border-dark-700 px-6 py-4 flex justify-between items-center">
+      <div className="bg-dark-800 border-b border-dark-700 px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
         <div>
           <h1 className="text-lg font-bold flex items-center gap-2">
             <Bot className="w-5 h-5 text-blue-400" />
@@ -72,7 +72,7 @@ export default function Chat({ cards }) {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
         {messages.length === 0 && (
           <div className="text-center mt-20">
             <Bot className="w-12 h-12 text-gray-600 mx-auto mb-4" />
@@ -105,7 +105,7 @@ export default function Chat({ cards }) {
               </div>
             )}
             <div
-              className={`max-w-xl rounded-xl px-4 py-3 text-sm leading-relaxed ${
+              className={`max-w-[85%] md:max-w-xl rounded-xl px-4 py-3 text-sm leading-relaxed ${
                 msg.role === "user"
                   ? "bg-blue-600 text-white"
                   : "bg-dark-800 border border-dark-700 text-gray-200"
@@ -140,15 +140,15 @@ export default function Chat({ cards }) {
       </div>
 
       {/* Input */}
-      <div className="bg-dark-800 border-t border-dark-700 p-4">
-        <div className="max-w-3xl mx-auto flex gap-3">
+      <div className="bg-dark-800 border-t border-dark-700 p-3 md:p-4">
+        <div className="max-w-3xl mx-auto flex gap-2 md:gap-3">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
             placeholder="Ask about best card, points value, deals..."
-            className="flex-1 bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500/50"
+            className="flex-1 bg-dark-900 border border-dark-700 rounded-lg px-3 md:px-4 py-2.5 md:py-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500/50"
             disabled={loading}
           />
           <button

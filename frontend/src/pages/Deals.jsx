@@ -42,11 +42,11 @@ export default function Deals({ cards }) {
   const getCardName = (cardId) => cards.find((c) => c.id === cardId)?.name || "Any Card";
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <div className="flex justify-between items-center mb-8">
+    <div className="p-4 md:p-8 max-w-4xl mx-auto">
+      <div className="flex justify-between items-center mb-6 md:mb-8">
         <div>
-          <h1 className="text-2xl font-bold">Deal Tracker</h1>
-          <p className="text-gray-500 text-sm">Track active card offers to maximize rewards.</p>
+          <h1 className="text-xl md:text-2xl font-bold">Deal Tracker</h1>
+          <p className="text-gray-500 text-xs md:text-sm">Track active card offers to maximize rewards.</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
@@ -60,12 +60,12 @@ export default function Deals({ cards }) {
       {showForm && (
         <div className="bg-dark-800 rounded-xl p-6 border border-dark-700 mb-6">
           <h3 className="text-sm font-semibold text-gray-400 mb-4">New Deal</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <input
               placeholder="Deal title (e.g., 10x on Amazon)"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="col-span-2 bg-dark-900 border border-dark-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500/50"
+              className="md:col-span-2 bg-dark-900 border border-dark-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500/50"
             />
             <select
               value={form.card_id}
@@ -87,7 +87,7 @@ export default function Deals({ cards }) {
               placeholder="Description"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="col-span-2 bg-dark-900 border border-dark-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none"
+              className="md:col-span-2 bg-dark-900 border border-dark-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none"
             />
             <select
               value={form.discount_type}
@@ -127,14 +127,14 @@ export default function Deals({ cards }) {
       ) : (
         <div className="space-y-3">
           {deals.map((deal) => (
-            <div key={deal.id} className="bg-dark-800 rounded-xl p-5 border border-dark-700 flex justify-between items-start">
-              <div className="flex gap-4 items-start">
-                <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
-                  <Percent className="w-5 h-5 text-green-400" />
+            <div key={deal.id} className="bg-dark-800 rounded-xl p-4 md:p-5 border border-dark-700 flex justify-between items-start gap-2">
+              <div className="flex gap-3 md:gap-4 items-start min-w-0">
+                <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                  <Percent className="w-4 h-4 md:w-5 md:h-5 text-green-400" />
                 </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-gray-200">{deal.title}</h4>
-                  <div className="text-xs text-gray-500 mt-1 flex gap-3">
+                <div className="min-w-0">
+                  <h4 className="text-xs md:text-sm font-semibold text-gray-200 truncate">{deal.title}</h4>
+                  <div className="text-[11px] md:text-xs text-gray-500 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
                     <span>{getCardName(deal.card_id)}</span>
                     {deal.merchant && <span>• {deal.merchant}</span>}
                     {deal.discount_value > 0 && (
