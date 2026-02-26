@@ -1,6 +1,6 @@
 """Seed credit card data with reward structures for Indian cards."""
 from sqlalchemy.orm import Session
-from app.models.models import Card, RewardRule
+from app.models.models import Card, RewardRule, Deal
 
 
 CARDS_DATA = [
@@ -166,6 +166,131 @@ CARDS_DATA = [
 ]
 
 
+DEALS_DATA = [
+    # HDFC SmartBuy — evergreen offers
+    {
+        "card_id": "hdfc_infinia",
+        "title": "10x rewards on SmartBuy",
+        "description": "Earn 10x reward points on flights, hotels, and gift vouchers booked via HDFC SmartBuy portal.",
+        "merchant": "SmartBuy",
+        "category": "Travel",
+        "discount_type": "points_multiplier",
+        "discount_value": 10,
+    },
+    {
+        "card_id": "hdfc_regalia",
+        "title": "5x rewards on SmartBuy",
+        "description": "Earn 5x reward points on SmartBuy bookings for flights, hotels, and Amazon vouchers.",
+        "merchant": "SmartBuy",
+        "category": "Travel",
+        "discount_type": "points_multiplier",
+        "discount_value": 5,
+    },
+    # ICICI Amazon Pay — ongoing
+    {
+        "card_id": "icici_amazon_pay",
+        "title": "5% back on Amazon (Prime members)",
+        "description": "Amazon Prime members get 5% cashback on all Amazon.in purchases. Non-Prime get 3%.",
+        "merchant": "Amazon",
+        "category": "Shopping",
+        "discount_type": "cashback",
+        "discount_value": 5,
+    },
+    # Axis ACE utilities
+    {
+        "card_id": "axis_ace",
+        "title": "5% cashback on bill payments",
+        "description": "Get 5% cashback on utility bill payments made via Google Pay. Includes electricity, gas, broadband, and DTH.",
+        "merchant": "Google Pay",
+        "category": "Utilities",
+        "discount_type": "cashback",
+        "discount_value": 5,
+    },
+    # Amex dining offers
+    {
+        "card_id": "amex_mrcc",
+        "title": "5x MR points on dining & grocery",
+        "description": "Earn 5x Membership Rewards points on dining and grocery spends across India.",
+        "merchant": "",
+        "category": "Dining",
+        "discount_type": "points_multiplier",
+        "discount_value": 5,
+    },
+    # SBI SimplyCLICK Amazon
+    {
+        "card_id": "sbi_simply_click",
+        "title": "10x rewards on Amazon",
+        "description": "Earn 10x reward points on Amazon.in spends. Also valid on Cleartrip bookings.",
+        "merchant": "Amazon",
+        "category": "Shopping",
+        "discount_type": "points_multiplier",
+        "discount_value": 10,
+    },
+    # Axis Magnus travel
+    {
+        "card_id": "axis_magnus",
+        "title": "2x EDGE rewards on travel",
+        "description": "Book flights and hotels via Axis EDGE Rewards portal for 2x EDGE Miles.",
+        "merchant": "EDGE Rewards",
+        "category": "Travel",
+        "discount_type": "points_multiplier",
+        "discount_value": 2,
+    },
+    # AU LIT entertainment
+    {
+        "card_id": "au_lit",
+        "title": "3% cashback on dining & entertainment",
+        "description": "Flat 3% cashback on dining, entertainment, and grocery purchases.",
+        "merchant": "",
+        "category": "Entertainment",
+        "discount_type": "cashback",
+        "discount_value": 3,
+    },
+    # Cross-card generic deals
+    {
+        "card_id": None,
+        "title": "Swiggy 20% off (select cards)",
+        "description": "Up to 20% off on Swiggy orders with HDFC, ICICI, and Axis credit cards. Max discount varies by card.",
+        "merchant": "Swiggy",
+        "category": "Dining",
+        "discount_type": "discount",
+        "discount_value": 20,
+        "max_discount": 150,
+    },
+    {
+        "card_id": None,
+        "title": "BookMyShow buy-1-get-1 (select cards)",
+        "description": "Buy 1 Get 1 free on movie tickets with select HDFC, Axis, and ICICI cards. Valid on weekdays.",
+        "merchant": "BookMyShow",
+        "category": "Entertainment",
+        "discount_type": "discount",
+        "discount_value": 50,
+        "max_discount": 300,
+    },
+    {
+        "card_id": None,
+        "title": "Flipkart 10% instant discount",
+        "description": "10% instant discount on Flipkart with HDFC and Axis Bank cards during sale events. Max discount ₹1,500.",
+        "merchant": "Flipkart",
+        "category": "Shopping",
+        "discount_type": "discount",
+        "discount_value": 10,
+        "max_discount": 1500,
+    },
+    {
+        "card_id": None,
+        "title": "EaseMyTrip flat ₹1,000 off on flights",
+        "description": "Flat ₹1,000 off on domestic flights booked via EaseMyTrip with any credit card. Min booking ₹5,000.",
+        "merchant": "EaseMyTrip",
+        "category": "Travel",
+        "discount_type": "discount",
+        "discount_value": 0,
+        "max_discount": 1000,
+        "min_spend": 5000,
+    },
+]
+
+
 def seed_cards_and_rules(db: Session):
     """Insert card data only if not already present."""
     existing = db.query(Card).count()
@@ -180,5 +305,19 @@ def seed_cards_and_rules(db: Session):
 
         for rule in rules_data:
             db.add(RewardRule(card_id=card.id, **rule))
+
+    db.commit()
+
+    seed_deals(db)
+
+
+def seed_deals(db: Session):
+    """Insert pre-seeded deals only if none exist."""
+    existing = db.query(Deal).count()
+    if existing > 0:
+        return
+
+    for deal_data in DEALS_DATA:
+        db.add(Deal(**deal_data))
 
     db.commit()

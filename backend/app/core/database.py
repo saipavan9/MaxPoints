@@ -30,8 +30,9 @@ def init_db():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
-        from app.services.seed import seed_cards_and_rules
+        from app.services.seed import seed_cards_and_rules, seed_deals
         seed_cards_and_rules(db)
+        seed_deals(db)
         db.commit()
     finally:
         db.close()
