@@ -3,9 +3,9 @@ from functools import lru_cache
 
 
 class Settings(BaseSettings):
-    app_name: str = "PointsIQ"
+    app_name: str = "MaxPoints"
     environment: str = "development"
-    database_url: str = "sqlite:///./pointsiq.db"
+    database_url: str = "sqlite:///./maxpoints.db"
     anthropic_api_key: str = ""
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
 

@@ -1,4 +1,4 @@
-# PointsIQ — Credit Card Rewards Optimizer
+# MaxPoints — Credit Card Rewards Optimizer
 
 A full-stack application that helps you maximize credit card reward points through statement analysis, intelligent card recommendations, and a conversational chatbot.
 
@@ -94,6 +94,6 @@ npm run dev               # http://localhost:5173
 
 ```
 ANTHROPIC_API_KEY=sk-ant-...
-DATABASE_URL=sqlite:///./pointsiq.db
+DATABASE_URL=sqlite:///./maxpoints.db
 ENVIRONMENT=development
 ```

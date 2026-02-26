@@ -1,4 +1,4 @@
-"""API routes for PointsIQ."""
+"""API routes for MaxPoints."""
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel

@@ -5,7 +5,7 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
-SYSTEM_PROMPT = """You are PointsIQ, a credit card rewards advisor for Indian credit card users.
+SYSTEM_PROMPT = """You are MaxPoints, a credit card rewards advisor for Indian credit card users.
 
 You have deep knowledge of Indian credit card reward structures (HDFC, Amex, Axis, SBI, ICICI, etc.) and help users:
 1. Choose the best card for specific spend categories
